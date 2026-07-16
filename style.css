@@ -1,0 +1,254 @@
+/* ══════════════════════════════════════════════════════════════════════
+   NURSE-BUDDY — Glassmorphism Dark Theme
+   Deep midnight-blue backdrop · neon-glow glass panels · warm SA accents
+   ══════════════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+    --midnight-900: #05070f;
+    --midnight-800: #0a0f1f;
+    --midnight-700: #101830;
+    --glass-bg: rgba(20, 28, 55, 0.45);
+    --glass-border: rgba(120, 180, 255, 0.18);
+    --neon-cyan: #4fd8ff;
+    --neon-purple: #b26bff;
+    --neon-amber: #ffb347;
+    --neon-green: #52e0a1;
+    --text-primary: #eaf1ff;
+    --text-secondary: #9db2d9;
+}
+
+/* ── Global App Background ─────────────────────────────────────────── */
+.stApp {
+    background: radial-gradient(circle at 15% 10%, #0e1c3d 0%, transparent 45%),
+                radial-gradient(circle at 85% 0%, #2a1145 0%, transparent 40%),
+                linear-gradient(160deg, var(--midnight-900) 0%, var(--midnight-800) 55%, var(--midnight-700) 100%);
+    font-family: 'Inter', sans-serif;
+    color: var(--text-primary);
+}
+
+h1, h2, h3, h4, .header-title {
+    font-family: 'Poppins', sans-serif !important;
+}
+
+/* ── Glass Card Base ────────────────────────────────────────────────── */
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 1.4rem 1.6rem;
+    margin-bottom: 1.2rem;
+    box-shadow:
+        0 0 0 1px rgba(79, 216, 255, 0.04),
+        0 8px 32px rgba(0, 0, 0, 0.35),
+        0 0 24px rgba(79, 216, 255, 0.08);
+    transition: box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+.glass-card:hover {
+    box-shadow:
+        0 0 0 1px rgba(79, 216, 255, 0.12),
+        0 12px 40px rgba(0, 0, 0, 0.45),
+        0 0 32px rgba(79, 216, 255, 0.18);
+}
+
+.sidebar-block {
+    padding: 1rem 1.1rem;
+    margin-bottom: 1rem;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────── */
+.header-card {
+    border-image: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple)) 1;
+    border-width: 1px;
+    position: relative;
+    overflow: hidden;
+}
+
+.header-card::before {
+    content: "";
+    position: absolute;
+    top: -50%; left: -20%;
+    width: 60%; height: 200%;
+    background: radial-gradient(circle, rgba(79,216,255,0.12) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.header-flex {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.8rem;
+}
+
+.lamp-icon {
+    font-size: 2.6rem;
+    filter: drop-shadow(0 0 12px var(--neon-amber));
+}
+
+.header-title {
+    font-size: 2rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.1;
+}
+
+.header-subtitle {
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    margin-top: 2px;
+}
+
+.quote-box {
+    font-style: italic;
+    color: var(--text-primary);
+    border-left: 3px solid var(--neon-amber);
+    padding-left: 1rem;
+    font-size: 0.98rem;
+    opacity: 0.92;
+}
+
+/* ── Clock ──────────────────────────────────────────────────────────── */
+.neon-clock {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.9rem;
+    font-weight: 600;
+    color: var(--neon-cyan);
+    text-shadow: 0 0 10px rgba(79, 216, 255, 0.7), 0 0 22px rgba(79, 216, 255, 0.4);
+    letter-spacing: 1px;
+}
+
+.neon-clock-date {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    margin-top: -4px;
+}
+
+/* ── Wisdom Card ────────────────────────────────────────────────────── */
+.wisdom-card {
+    border-color: rgba(178, 107, 255, 0.35);
+}
+
+.wisdom-text {
+    font-size: 1.05rem;
+    line-height: 1.55;
+    color: var(--text-primary);
+    padding: 0.6rem 0;
+}
+
+/* ── Chat Card ──────────────────────────────────────────────────────── */
+.chat-card {
+    border-color: rgba(82, 224, 161, 0.3);
+}
+
+/* ── Gratitude Log Entries ─────────────────────────────────────────── */
+.log-entry {
+    padding: 0.5rem 0.7rem;
+    margin-bottom: 0.4rem;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    border-left: 2px solid var(--neon-green);
+    font-size: 0.9rem;
+}
+
+/* ── Advocacy Grid ──────────────────────────────────────────────────── */
+.advocacy-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+}
+
+.advocacy-item {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--glass-border);
+    border-radius: 14px;
+    padding: 1rem;
+}
+
+.advocacy-item b {
+    color: var(--neon-cyan);
+}
+
+.advocacy-item p {
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+    margin: 0.4rem 0;
+}
+
+.advocacy-item a {
+    color: var(--neon-amber);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.88rem;
+}
+
+.advocacy-item a:hover {
+    text-decoration: underline;
+}
+
+/* ── Footer ─────────────────────────────────────────────────────────── */
+.footer-note {
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    padding: 1.5rem 0 0.5rem 0;
+    opacity: 0.7;
+}
+
+/* ── Streamlit Widget Overrides ───────────────────────────────────────*/
+section[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, rgba(10,15,31,0.85), rgba(5,7,15,0.95));
+    border-right: 1px solid var(--glass-border);
+}
+
+.stButton > button {
+    background: linear-gradient(135deg, rgba(79,216,255,0.15), rgba(178,107,255,0.15));
+    border: 1px solid var(--glass-border);
+    color: var(--text-primary);
+    border-radius: 12px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.stButton > button:hover {
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 16px rgba(79, 216, 255, 0.35);
+    color: var(--neon-cyan);
+}
+
+textarea, input, .stTextArea textarea {
+    background: rgba(255,255,255,0.04) !important;
+    border-radius: 12px !important;
+    border: 1px solid var(--glass-border) !important;
+    color: var(--text-primary) !important;
+}
+
+div[data-testid="stChatInput"] textarea {
+    background: rgba(255,255,255,0.04) !important;
+    border-radius: 14px !important;
+}
+
+.stTabs [data-baseweb="tab-list"] {
+    gap: 6px;
+}
+
+.stTabs [data-baseweb="tab"] {
+    background: rgba(255,255,255,0.03);
+    border-radius: 10px 10px 0 0;
+    padding: 8px 16px;
+    color: var(--text-secondary);
+}
+
+.stTabs [aria-selected="true"] {
+    color: var(--neon-cyan) !important;
+    border-bottom: 2px solid var(--neon-cyan) !important;
+}
+
+hr {
+    border-color: var(--glass-border) !important;
+}
